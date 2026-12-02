@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conformidad y Seguridad Eléctrica · Luminatec</title>
+<meta name="description" content="Declaraciones Juradas de Conformidad (DJC) de los productos comercializados por Luminatec S.R.L., conforme Resolución S.I.C. N° 16/2025.">
+<!--
+  PÁGINA PÚBLICA DE CONFORMIDAD — Luminatec
+  Destino del QR (redirect mckein.vercel.app/rt/luminatec-srl -> esta página, en 302).
+  Hostear en luminatec.com/certificados (carpeta con este index.html + subcarpeta /pdf).
+  Para agregar productos: sumá una entrada al arreglo CERTS y subí el PDF a /pdf.
+-->
+<style>
+  :root{--bg:#f6f5f2;--surface:#fff;--ink:#1c1a16;--muted:#726c62;--line:#e6e2da;--brand:#e3051f;--ok:#1f9d57;--warn:#c8841a;--r:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right))}
+  header{background:#141210;color:#fff;padding:22px max(16px,env(safe-area-inset-left)) 20px}
+  .hinner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(227,5,31,.22)}
+  h1{font-size:19px;margin:16px 0 4px;font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .search{position:relative;margin:4px 0 18px}
+  .search input{width:100%;font:inherit;font-size:15px;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+  .search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(227,5,31,.12)}
+  .search svg{position:absolute;left:14px;top:13px;width:17px;height:17px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,16,8,.05)}
+  .card h2{font-size:16px;margin:0 0 2px;font-weight:700}
+  .brand{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px}
+  .rows{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin-bottom:13px}
+  .rows .k{color:var(--muted)}
+  .rows .v{font-variant-numeric:tabular-nums}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:rgba(31,157,87,.14);color:var(--ok)}
+  .badge.warn{background:rgba(200,132,26,.16);color:var(--warn)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;background:var(--brand);color:#fff;padding:11px 16px;border-radius:10px}
+  .btn svg{width:16px;height:16px}
+  .btn.disabled{background:var(--line);color:var(--muted);pointer-events:none}
+  .empty{text-align:center;color:var(--muted);padding:40px 16px}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font-size:12px;color:var(--muted);line-height:1.6}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="hinner"><span class="logo"><span class="dot"></span>LUMINATEC</span></div></header>
+<div class="wrap">
+  <h1>Conformidad y Seguridad Eléctrica</h1>
+  <div class="sub">Declaraciones Juradas de Conformidad (DJC) de los productos comercializados por Luminatec S.R.L., conforme Resolución S.I.C. N° 16/2025 (Apéndice IV — Aparatos de electrónica, audio y video).</div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar por producto, marca o modelo…" autocomplete="off">
+  </div>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>No se encontraron resultados con esa búsqueda.</div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ====== CONTENIDO: una entrada por DJC. Sumá productos acá y subí el PDF a /pdf. ====== */
+const CERTS = [
+  { producto:"Impresora multifunción", marca:"Canon", modelos:"G2110 (K10470) · G3110 (K10471)",
+    djc:"25406", certificado:"RA 3884953 EX (R2)", organismo:"TÜV Rheinland Argentina S.A.",
+    reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
+    emision:"2018-09-21", prox_vigilancia:"2028-10-29", pdf:"canon-g2110-g3110.pdf" },
+  { producto:"Impresora", marca:"Canon", modelos:"G1110 (K10469)",
+    djc:"23988", certificado:"RA 4084189 EX (R1)", organismo:"TÜV Rheinland Argentina S.A.",
+    reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
+    emision:"2020-10-20", prox_vigilancia:"2029-03-27", pdf:"canon-g1110.pdf" },
+  { producto:"Impresora multifunción", marca:"Canon", modelos:"G4110 (K10472)",
+    djc:"25408", certificado:"RA 4084186 EX (R1)", organismo:"TÜV Rheinland Argentina S.A.",
+    reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
+    emision:"2020-11-05", prox_vigilancia:"2028-10-29", pdf:"canon-g4110.pdf" }
+];
+/* ====== Datos de la empresa para el pie ====== */
+const EMPRESA = { razon:"Luminatec S.R.L.", cuit:"30-71622761-4",
+  domicilio:"Av. Leandro N. Alem 1024, 4º Piso Of. H, CABA (C1001), Argentina",
+  mail:"calidad@luminatec.com" };   /* ← confirmar mail de contacto real */
+
+const $=s=>document.querySelector(s);
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function fdate(s){if(!s)return"";const[y,m,d]=s.split("-");return d&&m?`${d}/${m}/${y}`:s}
+function vigente(s){if(!s)return null;return new Date(s) >= new Date(new Date().toDateString())}
+
+function card(c){
+  const v=vigente(c.prox_vigilancia);
+  const badge = c.prox_vigilancia ? (v?`<span class="badge ok">● Vigente</span>`:`<span class="badge warn">● Revisar vigilancia</span>`) : "";
+  const rows=[
+    ["Marca / Modelos", esc(c.marca)+" — "+esc(c.modelos)],
+    ["N° de DJC", esc(c.djc||"—")],
+    ["N° de certificado", esc(c.certificado||"—")],
+    ["Organismo de certificación", esc(c.organismo||"—")],
+    ["Reglamento", esc(c.reglamento||"—")],
+    ["Norma técnica", esc(c.norma||"—")],
+    c.emision?["Fecha de emisión", fdate(c.emision)]:null,
+    c.prox_vigilancia?["Próxima vigilancia", fdate(c.prox_vigilancia)]:null
+  ].filter(Boolean).map(r=>`<div class="k">${r[0]}</div><div class="v">${r[1]}</div>`).join("");
+  const btn = c.pdf
+    ? `<a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h6"/></svg>Ver DJC (PDF)</a>`
+    : `<span class="btn disabled">Documento en trámite</span>`;
+  return `<div class="card"><h2>${esc(c.producto)} ${badge}</h2><div class="brand">${esc(c.marca)} · ${esc(c.modelos)}</div><div class="rows">${rows}</div>${btn}</div>`;
+}
+function render(f){
+  const q=f.trim().toLowerCase();
+  const items=CERTS.filter(c=>!q || `${c.producto} ${c.marca} ${c.modelos} ${c.certificado} ${c.djc}`.toLowerCase().includes(q));
+  $("#list").innerHTML=items.map(card).join("");
+  $("#empty").hidden=items.length>0;
+}
+$("#q").addEventListener("input",e=>render(e.target.value));
+render("");
+$("#foot").innerHTML=`<b>${esc(EMPRESA.razon)}</b> · CUIT ${esc(EMPRESA.cuit)}<br>${esc(EMPRESA.domicilio)}<br>
+  Documentación publicada conforme a la normativa de seguridad eléctrica vigente en la República Argentina. Las DJC se mantienen vigentes según el plan de vigilancia del organismo de certificación.<br>
+  Consultas sobre documentación técnica: ${esc(EMPRESA.mail)}`;
+</script>
+</body>
+</html>
