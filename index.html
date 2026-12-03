@@ -38,6 +38,8 @@
   .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;background:var(--brand);color:#fff;padding:11px 16px;border-radius:10px}
   .btn svg{width:16px;height:16px}
   .btn.disabled{background:var(--line);color:var(--muted);pointer-events:none}
+  .btn.sec{background:var(--surface);color:var(--brand);border:1.5px solid var(--brand)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
   .empty{text-align:center;color:var(--muted);padding:40px 16px}
   footer{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font-size:12px;color:var(--muted);line-height:1.6}
   footer b{color:var(--ink)}
@@ -63,15 +65,15 @@ const CERTS = [
   { producto:"Impresora multifunción", marca:"Canon", modelos:"G2110 (K10470) · G3110 (K10471)",
     djc:"25406", certificado:"RA 3884953 EX (R2)", organismo:"TÜV Rheinland Argentina S.A.",
     reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
-    emision:"2018-09-21", prox_vigilancia:"2028-10-29", pdf:"canon-g2110-g3110.pdf" },
+    emision:"2018-09-21", prox_vigilancia:"2028-10-29", pdf:"canon-g2110-g3110.pdf", cert:"cert-canon-g2110-g3110.pdf" },
   { producto:"Impresora", marca:"Canon", modelos:"G1110 (K10469)",
     djc:"23988", certificado:"RA 4084189 EX (R1)", organismo:"TÜV Rheinland Argentina S.A.",
     reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
-    emision:"2020-10-20", prox_vigilancia:"2029-03-27", pdf:"canon-g1110.pdf" },
+    emision:"2020-10-20", prox_vigilancia:"2029-03-27", pdf:"canon-g1110.pdf", cert:"cert-canon-g1110.pdf" },
   { producto:"Impresora multifunción", marca:"Canon", modelos:"G4110 (K10472)",
     djc:"25408", certificado:"RA 4084186 EX (R1)", organismo:"TÜV Rheinland Argentina S.A.",
     reglamento:"Res. S.I.C. 16/2025 (Apéndice IV)", norma:"IEC 60950-1:2005 + A1 + A2",
-    emision:"2020-11-05", prox_vigilancia:"2028-10-29", pdf:"canon-g4110.pdf" }
+    emision:"2020-11-05", prox_vigilancia:"2028-10-29", pdf:"canon-g4110.pdf", cert:"cert-canon-g4110.pdf" }
 ];
 /* ====== Datos de la empresa para el pie ====== */
 const EMPRESA = { razon:"Luminatec S.R.L.", cuit:"30-71622761-4",
@@ -96,10 +98,14 @@ function card(c){
     c.emision?["Fecha de emisión", fdate(c.emision)]:null,
     c.prox_vigilancia?["Próxima vigilancia", fdate(c.prox_vigilancia)]:null
   ].filter(Boolean).map(r=>`<div class="k">${r[0]}</div><div class="v">${r[1]}</div>`).join("");
-  const btn = c.pdf
-    ? `<a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h6"/></svg>Ver DJC (PDF)</a>`
-    : `<span class="btn disabled">Documento en trámite</span>`;
-  return `<div class="card"><h2>${esc(c.producto)} ${badge}</h2><div class="brand">${esc(c.marca)} · ${esc(c.modelos)}</div><div class="rows">${rows}</div>${btn}</div>`;
+  const ic = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h6"/></svg>`;
+  const bDjc = c.pdf
+    ? `<a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener">${ic}Ver DJC (PDF)</a>`
+    : `<span class="btn disabled">DJC en trámite</span>`;
+  const bCert = c.cert
+    ? `<a class="btn sec" href="${esc(c.cert)}" target="_blank" rel="noopener">${ic}Ver certificado (PDF)</a>`
+    : "";
+  return `<div class="card"><h2>${esc(c.producto)} ${badge}</h2><div class="brand">${esc(c.marca)} · ${esc(c.modelos)}</div><div class="rows">${rows}</div><div class="actions">${bDjc}${bCert}</div></div>`;
 }
 function render(f){
   const q=f.trim().toLowerCase();
